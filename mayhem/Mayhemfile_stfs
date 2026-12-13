@@ -1,0 +1,13 @@
+project: savantenvs/xenia
+target: stfs
+
+cmds:
+  - cmd: /mayhem/fuzz_stfs
+    libfuzzer: true
+    timeout: 10
+    # STFS seeds are 58-64 KiB (the StfsHeader alone is 0x971A bytes); Mayhem's default max_length would truncate them.
+    max_length: 131072
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/stfs/testsuite

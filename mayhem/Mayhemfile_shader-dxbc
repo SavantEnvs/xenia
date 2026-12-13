@@ -1,0 +1,7 @@
+project: savantenvs/xenia
+target: shader-dxbc
+
+cmds:
+  - cmd: /mayhem/fuzz_shader_dxbc
+    libfuzzer: true
+    timeout: 10

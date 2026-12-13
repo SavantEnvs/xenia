@@ -1,0 +1,11 @@
+project: savantenvs/xenia
+target: trace-reader
+
+cmds:
+  - cmd: /mayhem/fuzz_trace_reader
+    libfuzzer: true
+    timeout: 10
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/trace-reader/testsuite

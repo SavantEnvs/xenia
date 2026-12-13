@@ -1,0 +1,7 @@
+project: savantenvs/xenia
+target: texture-fetch
+
+cmds:
+  - cmd: /mayhem/fuzz_texture_fetch
+    libfuzzer: true
+    timeout: 10

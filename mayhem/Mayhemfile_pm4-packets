@@ -1,0 +1,7 @@
+project: savantenvs/xenia
+target: pm4-packets
+
+cmds:
+  - cmd: /mayhem/fuzz_pm4_packets
+    libfuzzer: true
+    timeout: 10

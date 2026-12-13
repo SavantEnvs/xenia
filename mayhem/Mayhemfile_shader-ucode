@@ -1,0 +1,7 @@
+project: savantenvs/xenia
+target: shader-ucode
+
+cmds:
+  - cmd: /mayhem/fuzz_shader_ucode
+    libfuzzer: true
+    timeout: 10

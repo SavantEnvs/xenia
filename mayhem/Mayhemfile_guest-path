@@ -1,0 +1,7 @@
+project: savantenvs/xenia
+target: guest-path
+
+cmds:
+  - cmd: /mayhem/fuzz_guest_path
+    libfuzzer: true
+    timeout: 10

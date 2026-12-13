@@ -1,0 +1,13 @@
+project: savantenvs/xenia
+target: disc-image
+
+cmds:
+  - cmd: /mayhem/fuzz_disc_image
+    libfuzzer: true
+    timeout: 10
+    # GDFX seeds are 78-133 KiB (the volume descriptor sits at sector 32, >= 0x10000); Mayhem's default max_length would truncate them.
+    max_length: 262144
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/disc-image/testsuite
